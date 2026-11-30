@@ -19,7 +19,7 @@ Process:
     Arguments:
       DOWNLOAD_MISSING_FILE: '%DOWNLOAD_MISSING_FILE%'
       prefetch_filename: False
-      filename: %NAME%-%CPU%.dmg
+      filename: '%NAME%-%CPU%.dmg'
 
   - Processor: EndOfCheckPhase
 
