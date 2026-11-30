@@ -1,0 +1,33 @@
+Description: Downloads latest Devin Desktop disk image file.
+Identifier: com.github.franton.download.DevinDesktop
+MinimumVersion: '2.9'
+
+Input:
+  NAME: Devin
+  CPU: 'arm64'
+  DOWNLOAD_MISSING_FILE: ''
+  BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
+
+Process:
+  - Processor: URLTextSearcher
+    Arguments:
+      re_pattern: 'https://windsurf-stable\.codeiumdata\.com/darwin-%CPU%-dmg/stable/[a-f0-9]+/Devin-darwin-%CPU%-[\d.]+\.dmg'
+      result_output_var_name: url
+      url: 'https://docs.devin.ai/desktop/releases'
+
+  - Processor: URLDownloader
+    Arguments:
+      DOWNLOAD_MISSING_FILE: '%DOWNLOAD_MISSING_FILE%'
+      prefetch_filename: True
+      url: '%URL%'
+
+  - Processor: EndOfCheckPhase
+
+  - Processor: StopProcessingIf
+    Arguments:
+      predicate: 'download_changed == False AND %BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED% == False'
+
+  - Processor: CodeSignatureVerifier
+    Arguments: 
+      input_path: "%pathname%/Devin.app"
+      requirement: 'identifier "com.exafunction.windsurf" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "83Z2LHX6XW"'
