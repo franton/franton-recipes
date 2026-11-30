@@ -18,8 +18,8 @@ Process:
   - Processor: URLDownloader
     Arguments:
       DOWNLOAD_MISSING_FILE: '%DOWNLOAD_MISSING_FILE%'
-      prefetch_filename: True
-      url: '%URL%'
+      prefetch_filename: False
+      filename: %NAME%-%CPU%.dmg
 
   - Processor: EndOfCheckPhase
 
