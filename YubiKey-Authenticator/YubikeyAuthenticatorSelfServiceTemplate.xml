@@ -11,11 +11,8 @@
 	<scope>
 		<computer_groups>
 			<computer_group>
-				<name>%SELF_SERVICE_POLICY_SCOPE_A%</name>
+				<name>%SELF_SERVICE_POLICY_SCOPE%</name>
 			</computer_group>			
-			<computer_group>
-				<name>%SELF_SERVICE_POLICY_SCOPE_B%</name>
-			</computer_group>
 		</computer_groups>
 	</scope>
 	<package_configuration>
