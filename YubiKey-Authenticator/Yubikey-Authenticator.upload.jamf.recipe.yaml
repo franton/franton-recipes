@@ -15,7 +15,6 @@ Input:
 
   # Self Service Policy
   SELF_SERVICE_CATEGORY: ''
-  SELF_SERVICE_ICON: '%NAME%_install.png'
 
   # Processor variables
   REMOVE_OLD_PACKAGES: 'True'
@@ -39,10 +38,6 @@ Process:
       sleep: '%SLEEP%'
       max_tries: '%MAX_TRIES%'
       dry_run: '%DRY_RUN%'
-
-  - Processor: FileFinder
-    Arguments:
-      pattern: '%RECIPE_CACHE_DIR%/%version%/%SELF_SERVICE_ICON%'
       
   - Processor: com.github.grahampugh.jamf-upload.processors/JamfPackageCleaner
     Arguments:
