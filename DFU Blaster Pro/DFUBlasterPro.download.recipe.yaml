@@ -1,0 +1,26 @@
+Description: Download recipe for DFU Blaster Pro
+Identifier: com.github.franton.download.DFUBlasterPro
+MinimumVersion: '2.9'
+
+Input:
+  NAME: DFUBlasterPro
+  BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
+
+Process:
+  - Processor: URLDownloader
+    Arguments: 
+      url: https://twocanoes-software-updates.s3.amazonaws.com/DFU_Blaster_Pro.pkg
+
+  - Processor: EndOfCheckPhase
+
+  - Processor: StopProcessingIf
+    Arguments:
+      predicate: 'download_changed == False AND %BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED% == False'
+
+  - Processor: CodeSignatureVerifier
+    Arguments: 
+      expected_authority_names:
+        - "Developer ID Installer: Twocanoes Software, Inc. (UXP6YEHSPW)"
+        - "Developer ID Certification Authority"
+        - "Apple Root CA"
+      input_path: "%pathname%"
