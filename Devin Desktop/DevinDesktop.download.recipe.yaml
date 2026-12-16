@@ -9,17 +9,11 @@ Input:
   BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
 
 Process:
-  - Processor: URLTextSearcher
-    Arguments:
-      re_pattern: 'https://windsurf-stable\.codeiumdata\.com/darwin-%CPU%-dmg/stable/[a-f0-9]+/Devin-darwin-%CPU%-[\d.]+\.dmg'
-      result_output_var_name: url
-      url: 'https://docs.devin.ai/desktop/releases'
-
   - Processor: URLDownloader
     Arguments:
       DOWNLOAD_MISSING_FILE: '%DOWNLOAD_MISSING_FILE%'
-      prefetch_filename: False
-      filename: '%NAME%-%CPU%.dmg'
+      prefetch_filename: True
+      url: 'https://windsurf.com/api/windsurf/download-redirect?build=darwin-arm64-dmg&isNext=false'
 
   - Processor: EndOfCheckPhase
 
