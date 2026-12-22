@@ -3,7 +3,7 @@ Identifier: com.github.franton.download.Icon-Generator
 MinimumVersion: '2.9'
 
 Input:
-  NAME: Privileges
+  NAME: Icons
   BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
 
 Process:
