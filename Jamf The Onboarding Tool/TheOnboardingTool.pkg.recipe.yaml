@@ -1,0 +1,21 @@
+Description: Pkg versioner recipe for Jamf The Onboarding Tool
+Identifier: com.github.franton.pkg.JamfTheOnboardingTool
+ParentRecipe: com.github.franton.icon.JamfTheOnboardingTool
+MinimumVersion: '2.9'
+
+Input:
+  NAME: TheOnboardingTool
+  BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
+  SIZE: ''
+  EXCLUDE: ''
+
+Process:
+  - Processor: PkgCopier
+    Arguments:
+      source_pkg: "%pathname%"
+      pkg_path: "%RECIPE_CACHE_DIR%/%version%/%NAME%-%version%.pkg"
+
+  - Processor: PathDeleter
+    Arguments:
+      path_list:
+        - '%RECIPE_CACHE_DIR%/downloads'

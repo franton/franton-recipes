@@ -1,0 +1,21 @@
+Description: Versions SAP macOS-icons-generator pkg.
+Identifier: com.github.franton.pkg.Icon-Generator
+ParentRecipe: com.github.franton.icon.Icon-Generator
+MinimumVersion: '2.9'
+
+Input:
+  NAME: Icons
+  EXCLUDE: ''
+  SIZE: ''
+  BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
+
+Process:
+  - Processor: PkgCopier
+    Arguments:
+      source_pkg: "%pathname%"
+      pkg_path: "%RECIPE_CACHE_DIR%/%version%/%NAME%-%version%.pkg"
+
+  - Processor: PathDeleter
+    Arguments:
+      path_list:
+        - '%RECIPE_CACHE_DIR%/downloads'
