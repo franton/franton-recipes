@@ -1,0 +1,27 @@
+Description: Creates custom pkg from latest Sysdiagnose Analyser.
+Identifier: com.github.franton.pkg.SysdiagnoseAnalyzer
+ParentRecipe: com.github.franton.icon.SysdiagnoseAnalyzer
+MinimumVersion: '2.9'
+
+Input:
+  NAME: SysdiagnoseAnalyzer
+  EXCLUDE: ''
+  SIZE: ''
+  CORP_ID: ''
+  SIGNINGCERTIFICATE: ''
+  BYPASS_STOP_PROCESSING_IF_DOWNLOAD_UNCHANGED: 'False'
+
+Process:
+  - Processor: StopProcessingIf
+    Arguments:
+      predicate: 'SIGNINGCERTIFICATE == nil'
+
+  - Processor: com.github.franton.SharedProcessors/PkgSigner
+    Arguments:
+      pkg_path: "%RECIPE_CACHE_DIR%/%version%/%NAME%-%version%.pkg"
+      signing_cert: "%SIGNINGCERTIFICATE%"
+
+  - Processor: PathDeleter
+    Arguments:
+      path_list:
+        - '%RECIPE_CACHE_DIR%/%version%/%NAME%-%version%-unsigned.pkg'
