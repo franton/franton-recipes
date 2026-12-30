@@ -16,7 +16,7 @@ Input:
   POLICY_GROUP: ''
   POLICY_GROUP_B: ''
   POLICY_RUN_COMMAND: '/usr/local/bin/jamf recon'
-  POLICY_TEMPLATE: '%NAME%Template.xml'
+  POLICY_TEMPLATE: '%NAME%SelfServiceTemplate.xml'
   POLICY_REPLACE: 'True'
   SELF_SERVICE_INSTALL_BUTTON_TEXT: 'Install'
   SELF_SERVICE_REINSTALL_BUTTON_TEXT: 'Reinstall'
